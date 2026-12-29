@@ -1,6 +1,6 @@
-# KB-002 — Deploying Active Directory
+# KB-001 — Deploying Active Directory
 
-Use this procedure to deploy the first Active Directory Domain Services (AD DS) domain controller in a Windows Server home lab. The example creates the `northstar.com` forest on `DC-01`. The documented lab used Server Manager for role installation and configuration review, then Windows PowerShell for promotion. [Part 2 lab walkthrough](../Active%20Directory%20Deployment/README.md)
+Use this procedure to deploy the first Active Directory Domain Services (AD DS) domain controller in a Windows Server home lab. The example creates the `northstar.com` forest on `DC-01`. The documented lab used Server Manager for role installation and configuration review, then Windows PowerShell for promotion. [Part 2 lab walkthrough](../P2_Active%20Directory%20Deployment/README.md)
 
 ## Before you start
 

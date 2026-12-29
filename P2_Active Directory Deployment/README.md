@@ -67,4 +67,4 @@ I used **View script** to review the generated PowerShell, then left the wizard 
 ## Lab resources
 
 - [Screenshot folder](Screenshots/)
-- [KB-002 — Deploying Active Directory](../Knowledge-Base/KB-002-Deploying-Active-Directory.md)
+- [KB-001 — Deploying Active Directory](../Knowledge-Base/KB-001-Deploying-Active-Directory.md)

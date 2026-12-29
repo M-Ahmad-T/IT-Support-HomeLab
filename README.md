@@ -16,6 +16,12 @@ I renamed the server to `DC-01`, installed Active Directory Domain Services, and
 
 I installed VirtualBox Guest Additions, verified that a host file appeared in the Windows Server guest, and created two domain users. I verified both accounts in Active Directory Users and Computers and checked Marc's account status and group membership with `net user marc /domain`.
 
+### [Part 4 — Windows 11 Domain Join](P4_Windows%2011%20Domain%20Join/README.md)
+
+I joined the `Desktop01` Windows 11 workstation to `northstar.com` over the VirtualBox host-only network. I verified its computer object in Active Directory, signed in as the domain user Marc, and opened a Remote Desktop session to `DC-01`.
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
+- [Joining Windows 11 to an Active Directory domain](Knowledge-Base/KB-002-Joining-Windows-11-to-Domain.md) covers client setup, domain membership, and sign-in verification.
+- [Connecting to a lab server with Remote Desktop](Knowledge-Base/KB-003-Connecting-to-a-Lab-Server-with-Remote-Desktop.md) covers server settings, account access, and connection validation.
