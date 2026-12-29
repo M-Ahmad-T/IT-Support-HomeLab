@@ -20,6 +20,10 @@ I installed VirtualBox Guest Additions, verified that a host file appeared in th
 
 I joined the `Desktop01` Windows 11 workstation to `northstar.com` over the VirtualBox host-only network. I verified its computer object in Active Directory, signed in as the domain user Marc, and opened a Remote Desktop session to `DC-01`.
 
+### [Part 5 — Group Policy and Account Troubleshooting](P5_Group%20Policy%20and%20Account%20Troubleshooting/README.md)
+
+I reproduced four Windows sign-in failures in my home lab, checked Marc's account in Active Directory, and recorded the domain password and lockout settings. After selecting Unlock account in ADUC, I retried Marc's sign-in and reached the desktop. [Account lockout case study](Support-Tickets/INC-004-Account-Lockout.md)
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
