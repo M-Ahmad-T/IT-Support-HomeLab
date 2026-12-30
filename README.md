@@ -32,8 +32,13 @@ I enrolled `DC-01` in Action1, found five missing updates, submitted a one-time 
 
 I created the Northstar and Tech SMB shares on `DC-01` and mapped Tech as `Z:` on the Windows 11 client. I moved Tech access from a direct user entry to an Active Directory security group, retested access, and verified that a file created from the client appeared in the server folder.
 
+### [Part 8 — Group Policy and Windows Desktop Management](P8_Group%20Policy%20and%20Windows%20Desktop%20Management/README.md)
+
+I configured a shared wallpaper and desktop menu restrictions in the lab's Default Domain Policy. On Windows 11, I observed the new wallpaper and checked which options remained in the Ctrl+Alt+Del screen and the Start quick-link power menu. [Verification report](P8_Group%20Policy%20and%20Windows%20Desktop%20Management/Verification-Report.md)
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
 - [Joining Windows 11 to an Active Directory domain](Knowledge-Base/KB-002-Joining-Windows-11-to-Domain.md) covers client setup, domain membership, and sign-in verification.
 - [Connecting to a lab server with Remote Desktop](Knowledge-Base/KB-003-Connecting-to-a-Lab-Server-with-Remote-Desktop.md) covers server settings, account access, and connection validation.
+- [Diagnosing a missing Group Policy wallpaper](Knowledge-Base/KB-012-Troubleshooting-Group-Policy-Wallpaper.md) covers policy scope, the image path and permissions, and verification after sign-in.
