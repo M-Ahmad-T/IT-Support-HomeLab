@@ -28,6 +28,10 @@ I reproduced four Windows sign-in failures in my home lab, checked Marc's accoun
 
 I enrolled `DC-01` in Action1, found five missing updates, submitted a one-time deployment, and exported the Managed Endpoints report. The last deployment capture showed 16% progress. Patch installation and reboot verification are pending.
 
+### [Part 7 — Shared Folders, Permissions and Security Groups](P7_Shared%20Folders%2C%20Permissions%20and%20Security%20Groups/README.md)
+
+I created the Northstar and Tech SMB shares on `DC-01` and mapped Tech as `Z:` on the Windows 11 client. I moved Tech access from a direct user entry to an Active Directory security group, retested access, and verified that a file created from the client appeared in the server folder.
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
