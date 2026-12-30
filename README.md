@@ -24,6 +24,10 @@ I joined the `Desktop01` Windows 11 workstation to `northstar.com` over the Virt
 
 I reproduced four Windows sign-in failures in my home lab, checked Marc's account in Active Directory, and recorded the domain password and lockout settings. After selecting Unlock account in ADUC, I retried Marc's sign-in and reached the desktop. [Account lockout case study](Support-Tickets/INC-004-Account-Lockout.md)
 
+### [Part 6 — Action1 Patch Management and Reporting](P6_Action1%20Patch%20Management%20and%20Reporting/README.md)
+
+I enrolled `DC-01` in Action1, found five missing updates, submitted a one-time deployment, and exported the Managed Endpoints report. The last deployment capture showed 16% progress. Patch installation and reboot verification are pending.
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
