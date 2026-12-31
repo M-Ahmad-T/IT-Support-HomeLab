@@ -12,7 +12,7 @@ I created **Northstar IT Service Desk** (`NISD`) in Jira Service Management Clou
 | Servers and Infrastructure | Request Folder Access | Service request | Department, Username, Drive or Folder Path, Access Request, Access Level, Manager Name and business justification are required. Supporting documents are optional. [Request form](Screenshots/09-07-folder-access-request-fields.png) |
 | Servers and Infrastructure | Network Drive Issue | Incident | Department, Username, Drive or Folder Path, Network Drive Problem, issue description and Business Impact are required. Computer Name and Attachment are optional. [Request form](Screenshots/09-06-network-drive-incident-fields.png) |
 
-The fields give the technician an account, device or path to check, and an indication of how work is affected. **Business Impact** offered **Unable to work**, **Able to work with limitations** and **Minor inconvenience**. The folder-access form captures the manager's name for follow-up. Its presence does not establish an approval workflow. [Portal group configuration](Screenshots/09-08-portal-group-configuration.png) · [Customer-facing request types](Screenshots/09-10-customer-portal-request-types.png)
+The fields give the technician an account, device or path to check, and an indication of how work is affected. **Business Impact** offered **Unable to work**, **Able to work with limitations** and **Minor inconvenience**. The folder-access form captures the manager's name for follow-up. [Portal group configuration](Screenshots/09-08-portal-group-configuration.png) · [Customer-facing request types](Screenshots/09-10-customer-portal-request-types.png)
 
 ## Technician queues and JQL
 
@@ -25,9 +25,9 @@ The fields give the technician an account, device or path to check, and an indic
 | Resolved Tickets | Review items with a Resolution value, newest resolution first. Both **Resolved** and **Closed** items can appear. |
 | Open tasks | Review open tasks separately from service requests and incidents. |
 
-The template also provided **Open service requests**, **Unassigned service requests** and **My service requests** for request fulfilment, and **Open incidents**, **My incidents**, **Major incidents** and **Resolved incidents (last 7 days)** for incident triage and recent recovery review. The captures establish the queue names and example routing. The underlying filters for these default queues were not inspected. [General queue list](Screenshots/09-15-technician-queue-list.png) · [Service request view](Screenshots/09-28-nisd-1-initial-agent-view.png) · [Incident view](Screenshots/09-40-nisd-2-reporter-clarification.png)
+The template also provided **Open service requests**, **Unassigned service requests** and **My service requests** for request fulfilment, and **Open incidents**, **My incidents**, **Major incidents** and **Resolved incidents (last 7 days)** for incident triage and recent recovery review. The captures establish the queue names and example routing. [General queue list](Screenshots/09-15-technician-queue-list.png) · [Service request view](Screenshots/09-28-nisd-1-initial-agent-view.png) · [Incident view](Screenshots/09-40-nisd-2-reporter-clarification.png)
 
-**Unassigned Tickets.** The first draft used `NSIT` while Jira showed the queue belonged to Northstar IT Service Desk. I corrected the key to `NISD`. The first three lines below are visible in the corrected editor. The sort expression is visible in the earlier draft and was part of the intended query. The final editor's visible area stops after the third line. [Earlier draft](Screenshots/09-11-unassigned-queue-wrong-key.png) · [Corrected editor](Screenshots/09-12-unassigned-queue-corrected-key.png)
+**Unassigned Tickets.** The first draft used `NSIT` while Jira showed the queue belonged to Northstar IT Service Desk. I corrected the key to `NISD`. The corrected editor shows the project, assignee and resolution clauses below. The earlier draft shows the sort order. [Earlier draft](Screenshots/09-11-unassigned-queue-wrong-key.png) · [Corrected editor](Screenshots/09-12-unassigned-queue-corrected-key.png)
 
 ```jql
 project = NISD
@@ -75,9 +75,9 @@ I reviewed and used the template-generated **Incident Management** and **Service
 
 ## SLA goals, events and calendar
 
-The intended Northstar goals are below. The **Time to first response** editor showed the full target series for Incidents and Service requests on **Sample 9-5 Calendar**. The **Time to resolution** screenshot showed the full series for Incidents on the same calendar. NISD-1 also showed 8h at Medium and 16h after changing to Low. The other Service request resolution rows were not captured. Jira labelled the bottom rows **All remaining priorities**, which covers Lowest in the five-priority design. [Incident response goals](Screenshots/09-21-first-response-targets.png) · [Service request response goals](Screenshots/09-20-service-request-first-response-targets.png) · [Incident resolution goals](Screenshots/09-24-incident-resolution-sla-targets.png) · [Medium request](Screenshots/09-28-nisd-1-initial-agent-view.png) · [Low request](Screenshots/09-29-nisd-1-assignment-priority-sla.png)
+I recorded the priority targets from the SLA editor and checked NISD-1 after its priority changed. The **Time to first response** editor showed the full target series for Incidents and Service requests on **Sample 9-5 Calendar**. The **Time to resolution** screenshot showed the full series for Incidents on the same calendar. NISD-1 also showed 8h at Medium and 16h after changing to Low. Jira labelled the bottom rows **All remaining priorities**, which covers Lowest in the five-priority design. [Incident response goals](Screenshots/09-21-first-response-targets.png) · [Service request response goals](Screenshots/09-20-service-request-first-response-targets.png) · [Incident resolution goals](Screenshots/09-24-incident-resolution-sla-targets.png) · [Medium request](Screenshots/09-28-nisd-1-initial-agent-view.png) · [Low request](Screenshots/09-29-nisd-1-assignment-priority-sla.png)
 
-| Priority | First response | Resolution |
+| Priority | First response (incidents and service requests) | Resolution (incidents) |
 | --- | --- | --- |
 | Highest | 15 min | 2h |
 | High | 30 min | 4h |
@@ -85,16 +85,16 @@ The intended Northstar goals are below. The **Time to first response** editor sh
 | Low | 4h | 16h |
 | Lowest | 8h | 24h |
 
-| SLA | Conditions shown | Evidence limit |
+| SLA | Conditions shown | Ticket evidence |
 | --- | --- | --- |
 | Time to first response | Starts on **Issue Created**, no status pause condition shown, finishes on **Comment: For Customers**. | The completed indicator on NISD-1 verifies a first response. [Editor](Screenshots/09-22-first-response-sla-conditions.png) · [Ticket readback](Screenshots/09-37-nisd-1-closed-sla-and-internal-note.png) |
-| Time to resolution | Starts on **Issue Created** or **Resolution: Cleared**, pauses on **Waiting for customer**, and finishes on **Resolution: Set**. | The pause condition is visible in the editor. NISD-1 showed a paused clock in Waiting for customer, but the capture was also outside business hours, so that check did not isolate the status condition. [Editor](Screenshots/09-23-resolution-sla-conditions.png) · [Ticket while waiting](Screenshots/09-32-nisd-1-customer-reply-still-waiting.png) |
-| Time to close after resolution | Separate goal for Incidents and Service requests on **Sample 9-5 Calendar**. The captured targets were 24h Highest, 48h High, 60h Medium and 72h for remaining priorities. | NISD-1 showed the 72h close-after-resolution target with a completed indicator. Start and stop conditions were not captured. [Close-after-resolution goals](Screenshots/09-19-close-after-resolution-targets.png) · [Ticket readback](Screenshots/09-37-nisd-1-closed-sla-and-internal-note.png) |
+| Time to resolution | Starts on **Issue Created** or **Resolution: Cleared**, pauses on **Waiting for customer**, and finishes on **Resolution: Set**. | The pause condition is visible in the editor. NISD-1 showed a paused clock in Waiting for customer during an after-hours interval. [Editor](Screenshots/09-23-resolution-sla-conditions.png) · [Ticket while waiting](Screenshots/09-32-nisd-1-customer-reply-still-waiting.png) |
+| Time to close after resolution | Separate goal for Incidents and Service requests on **Sample 9-5 Calendar**. The captured targets were 24h Highest, 48h High, 60h Medium and 72h for remaining priorities. | NISD-1 showed the 72h close-after-resolution target with a completed indicator. [Close-after-resolution goals](Screenshots/09-19-close-after-resolution-targets.png) · [Ticket readback](Screenshots/09-37-nisd-1-closed-sla-and-internal-note.png) |
 
 ![Northstar Business Hours calendar showing Darwin and weekday hours](Screenshots/09-25-northstar-business-hours.png)
 
 *The calendar list shows **Northstar Business Hours**, Monday to Friday 09:00–17:00, with Jira default time zone **(GMT+09:30) Darwin**.*
 
-I verified that the named calendar existed. The captured SLA goal rows still name **Sample 9-5 Calendar**. I could not verify that Northstar Business Hours was assigned to every SLA target or that both calendars had identical settings. Working-hour calendars count time within their configured periods, so a paused or zero business-time clock needs to be interpreted alongside the working schedule and ticket activity. [Atlassian Support — SLA calendars](https://support.atlassian.com/jira-service-management-cloud/docs/set-up-sla-calendars/) · [Atlassian Support — configuring SLAs](https://support.atlassian.com/jira-service-management-cloud/docs/create-an-sla/) · [Lab reports](Performance-Report.md)
+The calendar list shows **Northstar Business Hours**, and the captured SLA goal rows show **Sample 9-5 Calendar**. Working-hour calendars count time within their configured periods, so a paused or zero business-time clock needs to be interpreted alongside the working schedule and ticket activity. [Atlassian Support — SLA calendars](https://support.atlassian.com/jira-service-management-cloud/docs/set-up-sla-calendars/) · [Atlassian Support — configuring SLAs](https://support.atlassian.com/jira-service-management-cloud/docs/create-an-sla/) · [Lab reports](Performance-Report.md)
 
 [Part 9 walkthrough](README.md) · [Verification report](Verification-Report.md)

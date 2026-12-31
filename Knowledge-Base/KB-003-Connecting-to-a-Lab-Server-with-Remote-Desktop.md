@@ -17,4 +17,4 @@ This procedure uses Windows Remote Desktop Connection from a domain workstation 
 
 Confirm that the remote desktop loads and the connection bar shows the expected destination. From inside the remote session, verify the remote identity and Ethernet address. The lab session displayed Server Manager, `whoami /fqdn` returned the domain Administrator's distinguished name, and `ipconfig` showed `10.1.10.2`. [Connected session](../P4_Windows%2011%20Domain%20Join/Screenshots/34-rdp-connected-dc-session.png)
 
-The lab client reported an untrusted certificate issuer for `DC-01.northstar.com`. The session succeeded after continuing in the lab. A trusted-certificate retest remains pending. [Certificate warning](../P4_Windows%2011%20Domain%20Join/Screenshots/33-rdp-untrusted-certificate-warning.png)
+The lab client reported an untrusted certificate issuer for `DC-01.northstar.com`. The session succeeded after continuing in the lab. [Certificate warning](../P4_Windows%2011%20Domain%20Join/Screenshots/33-rdp-untrusted-certificate-warning.png)

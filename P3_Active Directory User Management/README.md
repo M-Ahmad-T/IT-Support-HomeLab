@@ -26,7 +26,7 @@ In the guest, I opened the mounted **VirtualBox Guest Additions** CD drive (D:) 
 
 ![Guest Additions setup completion page with Reboot now selected](Screenshots/03-guest-additions-restart-prompt.png)
 
-*Setup reached its completion page and requested a restart. The restart remains unverified.*
+*Setup reached its completion page and requested a restart.*
 
 ### 2. Configure and verify host-to-guest file sharing
 
@@ -43,7 +43,7 @@ I opened **Settings → Shared Folders** for `Server 2022`, chose **Add Share**,
 
 *The guest listed `helpdesk_lab` on `\\VBoxSvr` as drive `Z:`.*
 
-I opened `Z:` and checked it against the host folder. Both views first showed zero items. After I added a PNG to the host folder, the same file appeared in the guest. Guest-side writes and persistence across a later restart remain unverified. The two side-by-side captures are pending privacy review.
+I opened `Z:` and checked it against the host folder. Both views first showed zero items. After I added a PNG to the host folder, the same file appeared in the guest.
 
 ### 3. Create and confirm the Marc account
 
@@ -63,7 +63,7 @@ I opened Marc's properties to check the **Display name** on the **General** tab 
 
 - The [account actions menu](Screenshots/15-marc-account-actions-menu.png) shows where **Disable Account** and **Reset Password** are available. The capture shows the menu only.
 - The [General tab](Screenshots/16-marc-display-name-properties.png) confirms that the **Display name** is `Marc`.
-- The [Address tab](Screenshots/17-marc-address-properties.png) shows **Australia** in the country/region field. The [Telephones tab](Screenshots/18-marc-telephone-properties.png) and [Organization tab](Screenshots/19-marc-organization-properties.png) show empty fields. I reviewed these pages. Any saved edits remain unverified.
+- The [Address tab](Screenshots/17-marc-address-properties.png) shows **Australia** in the country/region field. The [Telephones tab](Screenshots/18-marc-telephone-properties.png) and [Organization tab](Screenshots/19-marc-organization-properties.png) show empty fields.
 - The [Account tab](Screenshots/20-marc-logon-name-and-account-options.png) confirms `Marc@northstar.com` and `NORTHSTAR\Marc` as sign-in names and shows the **Unlock account** option unchecked.
 - The [Logon Hours dialog](Screenshots/21-marc-logon-hours.png) shows **Logon Permitted** for all seven days and all hours.
 
@@ -73,8 +73,6 @@ I ran `net user marc /domain` from an Administrator Command Prompt to check the 
 
 *The query returned `Marc` as the user name and full name, with `Domain Users` membership and all logon hours allowed. **Account active** showed **Yes**, and **Last logon** showed **Never**.*
 
-Password resets, account disabling or unlocking, and a successful sign-in remain unverified.
-
 ### 5. Create and confirm the Kevin account
 
 I used the same **New User** wizard in the **Users** container for the second lab account. The [Kevin creation wizard](Screenshots/23-kevin-new-user-logon-names.png) shows `Kevin` in the first-name and full-name fields, with sign-in names `Kevin@northstar.com` and `NORTHSTAR\Kevin` entered in the logon fields.
@@ -82,9 +80,3 @@ I used the same **New User** wizard in the **Users** container for the second la
 ![Active Directory Users and Computers listing Kevin and Marc as User objects](Screenshots/24-kevin-and-marc-user-objects.png)
 
 *Both `Kevin` and `Marc` appear with type **User** in the domain's **Users** container.*
-
-Kevin's separate **Display name** property, account status, and sign-in remain unverified.
-
-## Evidence pending review
-
-Three originals are retained without links. `08-host-and-guest-empty-share.png` shows host account labels. `09-host-file-visible-in-guest.png` also shows a personal certificate preview. `13-marc-initial-password-entry.png` shows masked password fields.

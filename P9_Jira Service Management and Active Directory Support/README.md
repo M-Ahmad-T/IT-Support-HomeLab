@@ -28,7 +28,7 @@ I created the space from the Basic IT Service Management template, customised th
 
 I created or adjusted queues for unassigned, assigned, waiting and resolved work. I corrected an early queue query from `NSIT` to `NISD` and verified the saved JQL for **My Open Tickets** and **Pending and Waiting for Customer**. I reviewed and used the template incident and service request workflows. The incident path supported diagnosing and restoring access, while the service request path included customer follow-up and fulfilment. [Queue filters and workflow evidence](Service-Desk-Configuration.md#technician-queues-and-jql)
 
-I reviewed priority-based first-response and resolution targets, recorded the customer-wait pause condition, and verified that the Darwin business-hours calendar existed. A separate SLA measured time to close after resolution. The configuration record identifies what the editor showed and where final calendar assignment was not captured. [SLA goals, events and calendar](Service-Desk-Configuration.md#sla-goals-events-and-calendar)
+I reviewed priority-based first-response and resolution targets, recorded the customer-wait pause condition, and verified that the Darwin business-hours calendar existed. A separate SLA measured time to close after resolution. I recorded the Sample 9-5 Calendar shown on the SLA goal rows separately from the Northstar calendar. [SLA goals, events and calendar](Service-Desk-Configuration.md#sla-goals-events-and-calendar)
 
 ## 3. Validate the customer and agent experience
 
@@ -38,7 +38,7 @@ The first resolution attempt exposed an empty resolution configuration. I checke
 
 ## 4. Investigate and verify domain account cases
 
-I confirmed who was affected before changing the account, reproduced the reported sign-in symptom where captured, checked the directory and correlated Security log events where available. I used a directory readback, client response and customer confirmation as separate checks.
+I used the ticket intake and simulated identity checks to identify the affected account. I compared Windows sign-in messages with PowerShell directory results and correlated the lockout and disablement with their Security log events. I recorded directory state, client responses and simulated customer confirmations separately.
 
 | Case | Technical finding and recovery evidence |
 | --- | --- |
@@ -63,7 +63,7 @@ The final queue showed four closed cases with **Done** or **Fixed**. Jira's **Cr
 ## Supporting documentation
 
 - [Service desk configuration, workflows and SLA settings](Service-Desk-Configuration.md)
-- [Verification matrix and outstanding checks](Verification-Report.md)
+- [Verification report](Verification-Report.md)
 - [Performance report and case breakdown](Performance-Report.md)
 - [Troubleshooting Jira resolution options](../Knowledge-Base/KB-013-Troubleshooting-Jira-Resolution-Options.md)
 - [Authorised AD password reset](../Knowledge-Base/KB-014-Authorised-AD-Password-Reset.md) · [Restoring disabled AD accounts](../Knowledge-Base/KB-015-Restoring-Disabled-AD-Accounts.md) · [Unlocking AD accounts](../Knowledge-Base/KB-007-Unlocking-AD-Accounts.md)

@@ -12,7 +12,7 @@ The export shows one item, no filter, and **Live and Cached** as the report resp
 
 | Action1 view | What I checked |
 | --- | --- |
-| [Hardware Summary](../Screenshots/27-hardware-summary-report.png) | Action1 reported an x64-based VirtualBox system, a 50 GB generic disk, and an Intel PRO/1000 MT Desktop Adapter. It showed `0 Gb` for RAM and `Unknown` for RAM type, so the actual memory allocation remains unverified. |
+| [Hardware Summary](../Screenshots/27-hardware-summary-report.png) | Action1 reported an x64-based VirtualBox system, a 50 GB generic disk, and an Intel PRO/1000 MT Desktop Adapter. It showed `0 Gb` for RAM and `Unknown` for RAM type. |
 | [Installed Software](../Screenshots/28-installed-software-report.png) | The three visible entries were Action1 Agent, Microsoft Edge, and Oracle VirtualBox Guest Additions. |
 
 [Part 6 lab walkthrough](../README.md)

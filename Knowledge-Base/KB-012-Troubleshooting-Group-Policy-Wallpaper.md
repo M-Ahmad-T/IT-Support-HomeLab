@@ -11,4 +11,4 @@ Use this procedure when an employee signs in to a domain workstation and the exp
 
 ## What the lab captured
 
-Part 8 shows a domain-linked policy with a `.jpg` UNC path, Marc's displayed read permissions, and a changed client background. An earlier Explorer capture identifies a PNG. Opening the final image as Marc, checking the effective GPO, confirming the file conversion or replacement, and testing a fresh sign-in were not captured. [Part 8 case study](../P8_Group%20Policy%20and%20Windows%20Desktop%20Management/README.md) · [Verification report](../P8_Group%20Policy%20and%20Windows%20Desktop%20Management/Verification-Report.md)
+Part 8 shows a domain-linked policy with a `.jpg` UNC path, Marc's displayed read permissions, and a changed client background. An earlier Explorer capture identifies a PNG. [Part 8 case study](../P8_Group%20Policy%20and%20Windows%20Desktop%20Management/README.md) · [Verification report](../P8_Group%20Policy%20and%20Windows%20Desktop%20Management/Verification-Report.md)

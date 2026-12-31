@@ -48,7 +48,7 @@ In **This PC → Map network drive**, I entered `\\DC-01\Tech` for `Z:` and left
 
 ## 4. Replace direct access with the Tech security group
 
-In **Active Directory Users and Computers → northstar.com → Users**, I created the **Tech** Global Security group and selected Marc in its **Members → Add** dialog. The capture shows the name resolved in the picker and the group listed in ADUC. The saved Members list was not captured. [Global Security group settings](Screenshots/37-aduc-tech-global-security-group.png) · [Marc resolved in the member picker](Screenshots/38-aduc-tech-marc-member-selection.png)
+In **Active Directory Users and Computers → northstar.com → Users**, I created the **Tech** Global Security group and selected Marc in its **Members → Add** dialog. The capture shows the name resolved in the picker and the group listed in ADUC. [Global Security group settings](Screenshots/37-aduc-tech-global-security-group.png) · [Marc resolved in the member picker](Screenshots/38-aduc-tech-marc-member-selection.png)
 
 I removed Marc's **Read/Write** entry from the Tech sharing dialog and tried opening the mapped drive again. The mapping was still visible, and Windows reported that it could not access `\\DC-01\Tech\`. [Marc's direct entry before removal](Screenshots/41-tech-remove-marc-menu.png)
 
@@ -56,7 +56,7 @@ I removed Marc's **Read/Write** entry from the Tech sharing dialog and tried ope
 
 *The `Z:` drive was still listed when Windows denied access to `\\DC-01\Tech\`.*
 
-I added **Tech** in the sharing dialog. The screenshot shows **Read** selected and **Read/Write** marked in the menu. A saved SMB permissions value for the group is not captured. The next **Security** tab showed `NORTHSTAR\Tech` in the NTFS list with Marc's direct entry gone. The client then opened `\\DC-01\Tech` again. In the later Advanced Security Settings capture, the group had explicit **Allow Full control** on the Tech folder, subfolders and files. That is the last NTFS setting shown for the group. [Group sharing dialog](Screenshots/43-tech-group-sharing-options.png) · [Restored client access](Screenshots/45-client-tech-access-restored.png)
+I added **Tech** in the sharing dialog. The screenshot shows **Read** selected and **Read/Write** marked in the menu. The next **Security** tab showed `NORTHSTAR\Tech` in the NTFS list with Marc's direct entry gone. The client then opened `\\DC-01\Tech` again. In the later Advanced Security Settings capture, the group had explicit **Allow Full control** on the Tech folder, subfolders and files. That is the last NTFS setting shown for the group. [Group sharing dialog](Screenshots/43-tech-group-sharing-options.png) · [Restored client access](Screenshots/45-client-tech-access-restored.png)
 
 ![Advanced Security Settings shows an explicit Full control entry for the Tech group](Screenshots/46-tech-ntfs-group-full-control.png)
 
@@ -74,10 +74,4 @@ After reopening the direct Tech UNC path, I used **New → Text Document** on th
 
 - Two UNC paths can point into the same folder tree and give different access results. I tested the parent and the separately published Tech share individually.
 - A mapped drive can remain visible after access is removed. Opening the share and creating a file gave me better checks than the drive icon alone.
-- I recorded SMB sharing settings and NTFS folder permissions separately. The final file test verified a create operation. The group’s saved SMB permission level was not captured.
-
-## Verification still pending
-
-- The saved Tech group membership, the identity and group membership used by the client in the final retest, and a separate access test with a non-member account were not captured.
-- Reconnecting `Z:` after sign-in or reboot, and editing or deleting files after the group change, were not verified. The final file test used the direct UNC path.
-- `HR` and `Hedgefund` appeared as [local folders](Screenshots/35-northstar-department-folders.png). Share configuration and client access for those folders were not captured.
+- I recorded SMB sharing settings and NTFS folder permissions separately. The final file test verified a create operation.

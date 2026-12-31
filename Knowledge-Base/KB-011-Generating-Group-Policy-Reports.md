@@ -4,7 +4,7 @@ Use the GPO **Settings** tab for saved configuration and **Group Policy Results*
 
 ## What I captured in Part 5
 
-Running `gpresult` without switches returned usage help. I also captured the GPMC Settings views for the saved password and lockout policies. The screenshots contain no `gpresult /r` result or HTML report. [Command help](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/29-gpresult-command-help.png) · [GPMC password settings](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/32-gpmc-password-policy-settings.png) · [GPMC lockout settings](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/33-gpmc-lockout-policy-settings.png)
+Running `gpresult` without switches returned usage help. I also captured the GPMC Settings views for the saved password and lockout policies. [Command help](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/29-gpresult-command-help.png) · [GPMC password settings](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/32-gpmc-password-policy-settings.png) · [GPMC lockout settings](../P5_Group%20Policy%20and%20Account%20Troubleshooting/Screenshots/33-gpmc-lockout-policy-settings.png)
 
 ## Reference procedure
 

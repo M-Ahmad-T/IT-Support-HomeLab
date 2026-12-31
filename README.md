@@ -1,6 +1,27 @@
-# IT-Support-HomeLab
+# IT Support Home Lab
 
-I built this IT support home lab in Oracle VirtualBox to practise deploying Windows Server and administering an Active Directory domain. I added Jira Service Management to practise incident handling and IT service delivery for simulated employees, using PowerShell and Windows Security logs to troubleshoot account access. Each walkthrough documents the setup and shows what I verified.
+I built this simulated IT support home lab for Northstar Technologies. I deployed a Windows domain in VirtualBox, then used it to practise workstation support, account recovery and service desk operations.
+
+## Technologies and Skills
+
+| Area | Technologies and skills |
+| --- | --- |
+| Windows and virtualisation | Windows Server 2022, Windows 11, Oracle VirtualBox |
+| Identity and policy | Active Directory, account recovery, security groups, Group Policy |
+| Networking and access | IPv4, DNS, SMB file shares, Remote Desktop (RDP) |
+| Endpoint management | Action1 agent enrolment, patch deployment and inventory reporting |
+| Service desk | Jira Service Management, JQL queues, service-level agreements (SLAs) |
+| Diagnostics and documentation | PowerShell, Event Viewer, support tickets, knowledge base articles and verification reports |
+
+## Featured Work
+
+- **Flagship project** · [Part 9 — Jira Service Management and Active Directory Support](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/README.md). I configured a customer portal, JQL queues and priority-based SLA targets, then handled four simulated cases through closure.
+- **Incident case study** · [NISD-2 — Active Directory account lockout](Support-Tickets/NISD-2-Active-Directory-Account-Lockout.md). I used Event 4740 to identify the caller workstation, checked the unlock in PowerShell and verified the restored domain session with `whoami`.
+- **Troubleshooting article** · [KB-013 — Missing Jira resolution options](Knowledge-Base/KB-013-Troubleshooting-Jira-Resolution-Options.md). I diagnosed an empty Resolution list, configured the options and verified that NISD-1 could be resolved and closed.
+
+## Network Architecture
+
+![Northstar home lab network topology with Active Directory and Jira Service Management](Network-Diagrams/AD%20administration%20with%20JIRA.png)
 
 ## Lab walkthroughs
 
@@ -26,7 +47,7 @@ I reproduced four Windows sign-in failures in my home lab, checked Marc's accoun
 
 ### [Part 6 — Action1 Patch Management and Reporting](P6_Action1%20Patch%20Management%20and%20Reporting/README.md)
 
-I enrolled `DC-01` in Action1, found five missing updates, submitted a one-time deployment, and exported the Managed Endpoints report. The last deployment capture showed 16% progress. Patch installation and reboot verification are pending.
+I enrolled `DC-01` in Action1, found five missing updates, submitted a one-time deployment, and exported the Managed Endpoints report. I observed 16% progress in the captured deployment run.
 
 ### [Part 7 — Shared Folders, Permissions and Security Groups](P7_Shared%20Folders%2C%20Permissions%20and%20Security%20Groups/README.md)
 
@@ -38,9 +59,9 @@ I configured a shared wallpaper and desktop menu restrictions in the lab's Defau
 
 ### [Part 9 — Jira Service Management and Active Directory Support](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/README.md)
 
-I built a company-managed Jira service desk for Northstar Technologies, configured portal intake and JQL queues, and handled four simulated cases through closure. I used PowerShell, Security events and workstation checks to verify account recovery where captured. [Configuration](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Service-Desk-Configuration.md) · [Verification](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Verification-Report.md) · [Performance report](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Performance-Report.md)
+I tested the customer and agent views, then used PowerShell, Windows Security events and client checks to investigate domain account issues. [Configuration](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Service-Desk-Configuration.md) · [Verification](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Verification-Report.md) · [Performance report](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Performance-Report.md)
 
-[NISD-1 — Service desk validation](Support-Tickets/NISD-1-Service-Desk-Validation.md) · [NISD-2 — Account lockout](Support-Tickets/NISD-2-Active-Directory-Account-Lockout.md) · [NISD-3 — Password reset](Support-Tickets/NISD-3-Domain-Password-Reset.md) · [NISD-4 — Disabled account](Support-Tickets/NISD-4-Disabled-Employee-Account.md)
+[NISD-1 — Service desk validation](Support-Tickets/NISD-1-Service-Desk-Validation.md) · [NISD-3 — Password reset](Support-Tickets/NISD-3-Domain-Password-Reset.md) · [NISD-4 — Disabled account](Support-Tickets/NISD-4-Disabled-Employee-Account.md)
 
 ## Knowledge base
 
@@ -48,5 +69,5 @@ I built a company-managed Jira service desk for Northstar Technologies, configur
 - [Joining Windows 11 to an Active Directory domain](Knowledge-Base/KB-002-Joining-Windows-11-to-Domain.md) covers client setup, domain membership, and sign-in verification.
 - [Connecting to a lab server with Remote Desktop](Knowledge-Base/KB-003-Connecting-to-a-Lab-Server-with-Remote-Desktop.md) covers server settings, account access, and connection validation.
 - [Diagnosing a missing Group Policy wallpaper](Knowledge-Base/KB-012-Troubleshooting-Group-Policy-Wallpaper.md) covers policy scope, the image path and permissions, and verification after sign-in.
-- [Troubleshooting missing Jira resolution options](Knowledge-Base/KB-013-Troubleshooting-Jira-Resolution-Options.md) and [configuring Jira queues with JQL](Knowledge-Base/KB-016-Configuring-Jira-Queues-with-JQL.md) cover two service desk administration tasks from Part 9.
+- [Configuring Jira queues with JQL](Knowledge-Base/KB-016-Configuring-Jira-Queues-with-JQL.md) covers filters and queue checks for agents.
 - [Unlocking AD accounts](Knowledge-Base/KB-007-Unlocking-AD-Accounts.md), [authorised password resets](Knowledge-Base/KB-014-Authorised-AD-Password-Reset.md) and [restoring disabled AD accounts](Knowledge-Base/KB-015-Restoring-Disabled-AD-Accounts.md) explain how to diagnose and verify domain account recovery.

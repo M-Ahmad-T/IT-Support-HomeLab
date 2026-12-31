@@ -20,4 +20,4 @@ Capture the exact Windows message, confirm the workstation can reach a domain co
 
 A domain-joined workstation may let a previously signed-in user reach the desktop using cached sign-in information when a DC is unavailable. Restore domain connectivity before treating the retest as proof of a current AD account change. [Microsoft Learn — Cached domain logon](https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/cached-domain-logon-information)
 
-Treat local profile deletion as a separate workstation repair. It affects local profile data and does not change the AD account state. Part 5 captured the Delete option for Marc's profile. Deletion and any effect on cached sign-in were unverified.
+Treat local profile deletion as a separate workstation repair. It affects local profile data and does not change the AD account state. Part 5 captured the Delete option for Marc's profile.

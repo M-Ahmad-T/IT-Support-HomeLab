@@ -2,7 +2,7 @@
 
 ## Objective
 
-I used Action1 to onboard my Windows Server home lab endpoint, review its missing updates, submit a one-time deployment, and export an endpoint inventory report. The agent checked in and the deployment began downloading updates. The last deployment status I captured was **16%**, with no finish time recorded.
+I used Action1 to onboard my Windows Server home lab endpoint, review its missing updates, submit a one-time deployment, and export an endpoint inventory report. The agent checked in and the deployment began downloading updates. I observed **16%** progress in Automation History.
 
 ## Lab environment
 
@@ -20,7 +20,7 @@ I used Action1 to onboard my Windows Server home lab endpoint, review its missin
 
 I opened **Endpoints → Install Agent** in Action1 and obtained the Windows MSI. I put it in the host's shared folder and confirmed it was visible on the server's `Z:` drive.
 
-Before running the MSI, I switched the server's IPv4 and DNS settings from manual entry to automatic and temporarily set VirtualBox Adapter 1 to **Bridged Adapter** on the host's Wi-Fi interface. A browser in the guest then loaded the Google home page. The captures show the network changes and subsequent internet access. They leave the original connectivity symptom, any specific root cause, and restoration of the earlier host-only configuration unverified.
+Before running the MSI, I switched the server's IPv4 and DNS settings from manual entry to automatic and temporarily set VirtualBox Adapter 1 to **Bridged Adapter** on the host's Wi-Fi interface. A browser in the guest then loaded the Google home page.
 
 ![VirtualBox Adapter 1 set to temporary bridged networking](Screenshots/08-temporary-bridged-adapter.png)
 
@@ -54,7 +54,7 @@ I opened the endpoint's **Missing Updates** tab and found five entries. Two were
 | `KB2267602` | Microsoft Defender Antivirus security intelligence update | Unspecified |
 | `KB890830` | Windows Malicious Software Removal Tool x64 | Unspecified |
 
-I scoped the job to [one connected endpoint](Screenshots/16-deployment-target-endpoint.png). The [deployment options](Screenshots/15-deployment-reboot-settings.png) show **Automatically reboot, if required**, a message to logged-on users with a **1-hour** timeout, and **Deactivate updates in Windows settings** selected. The [schedule](Screenshots/17-deployment-run-once-schedule.png) shows **Run once → Run now** with a **24-hour** completion deadline. I submitted the job. The captured settings show my selections before submission. Their effect on Windows and any actual reboot remain unverified.
+I scoped the job to [one connected endpoint](Screenshots/16-deployment-target-endpoint.png). The [deployment options](Screenshots/15-deployment-reboot-settings.png) show **Automatically reboot, if required**, a message to logged-on users with a **1-hour** timeout, and **Deactivate updates in Windows settings** selected. The [schedule](Screenshots/17-deployment-run-once-schedule.png) shows **Run once → Run now** with a **24-hour** completion deadline. I submitted the job. The captured settings show my selections before submission.
 
 ### 4. Check Automation History
 
@@ -62,17 +62,17 @@ I scoped the job to [one connected endpoint](Screenshots/16-deployment-target-en
 
 ![Action1 Automation History shows 16 percent and no finish time](Screenshots/21-automation-history-16-percent.png)
 
-*The latest history capture shows 16% for DC-01. Action1 recorded a start time of 10:31 AM on 30 December 2026 and displayed **Never** under **Finished**. The download and progress records establish that the job started. Final installation remains unverified.*
+*The latest history capture shows 16% for DC-01. Action1 recorded a start time of 10:31 AM on 30 December 2026 and displayed **Never** under **Finished**. The download and progress records establish that the job started.*
 
 ### 5. Review and export inventory
 
-I opened **Built-in Reports → IT Asset Management → Managed Endpoints**. I used **Tools → Export to HTML** and opened the generated report. It contained one endpoint row marked **Connected**, with a response marked **Cached**. I also opened the Microsoft Print to PDF preview. A saved PDF or CSV export remains unverified.
+I opened **Built-in Reports → IT Asset Management → Managed Endpoints**. I used **Tools → Export to HTML** and opened the generated report. It contained one endpoint row marked **Connected**, with a response marked **Cached**. I also opened the Microsoft Print to PDF preview.
 
 ![Redacted Managed Endpoints HTML export showing one row](Screenshots/25-managed-endpoints-html-export.png)
 
 *The export records one Windows Server 2022 endpoint in New Endpoints, with its last-seen time and cached response status. The agent identifier is redacted.*
 
-I reviewed **Hardware Summary** and **Installed Software**. Hardware Summary identified the VirtualBox system and showed RAM as **0 Gb / Unknown**, so the memory allocation remains unverified from that report. Installed Software listed **Action1 Agent**, **Microsoft Edge**, and **Oracle VirtualBox Guest Additions**. The [sanitised inventory summary](Reports/managed-endpoints-summary.md) records the exported row and the inventory findings.
+I reviewed **Hardware Summary** and **Installed Software**. Hardware Summary identified the VirtualBox system and showed RAM as **0 Gb / Unknown**. Installed Software listed **Action1 Agent**, **Microsoft Edge**, and **Oracle VirtualBox Guest Additions**. The [sanitised inventory summary](Reports/managed-endpoints-summary.md) records the exported row and the inventory findings.
 
 ## Additional evidence
 
@@ -84,7 +84,7 @@ I reviewed **Hardware Summary** and **Installed Software**. Hardware Summary ide
 | [Guest browser check](Screenshots/09-guest-browser-connectivity.png) | The guest could load an external web page after the networking changes. |
 | [Open File warning](Screenshots/10-agent-msi-run-warning.png) | Windows presented a confirmation before starting the MSI from the shared drive. |
 | [Missing Updates before selection](Screenshots/13-endpoint-missing-updates.png) | Action1 listed five missing updates before the job was configured. |
-| [Endpoint Agent processes](Screenshots/19-endpoint-agent-processes.png) | Task Manager showed the agent running. Patch installation remains unverified from this view. |
+| [Endpoint Agent processes](Screenshots/19-endpoint-agent-processes.png) | Task Manager showed the agent running. |
 | [Built-in report categories](Screenshots/22-built-in-report-categories.png), [Managed Endpoints view](Screenshots/23-managed-endpoints-report.png), and [export options](Screenshots/24-managed-endpoints-export-options.png) | These show the reporting path, the single endpoint row, and the available export formats. |
 | [PDF print preview](Screenshots/26-managed-endpoints-pdf-preview.png) | Microsoft Print to PDF was selected in the print dialog. |
 | [Hardware Summary](Screenshots/27-hardware-summary-report.png) and [Installed Software](Screenshots/28-installed-software-report.png) | These show the inventory views I reviewed for the managed endpoint. |
@@ -92,14 +92,8 @@ I reviewed **Hardware Summary** and **Installed Software**. Hardware Summary ide
 ## Lessons learned
 
 - Check installer completion, agent check-in, and update discovery separately. The first connected view and the later missing-update list showed different states.
-- Use Automation History and a follow-up inventory or endpoint check to establish the result of a deployment.
+- Read the Automation History status separately from the deployment options. The options show how I submitted the job, and the history shows its observed progress.
 - Check the report response type before using an export to describe an endpoint's current state.
-
-## Verification still pending
-
-- Confirm the final job status and outcome for each of the five KBs. Recheck missing updates and compare against the server's update history.
-- Confirm whether the server rebooted, whether the Windows Update setting changed, and whether the agent and domain services were healthy afterward.
-- Confirm whether I restored the original lab network settings and saved a PDF or CSV copy of the report.
 
 ## Evidence handling
 

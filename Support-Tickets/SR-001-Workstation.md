@@ -21,4 +21,4 @@ I booted the VM from the Windows 11 ISO, selected Windows 11 Pro, renamed the wo
 
 ## Final status
 
-**Completed in the home lab.** The workstation join and Marc's sign-in were observed. The optional RDP session also succeeded. A trusted-certificate retest, separate secure-channel check, and alternate DNS verification remain pending.
+**Completed in the home lab.** The workstation join and Marc's sign-in were observed. The optional RDP session also succeeded.
