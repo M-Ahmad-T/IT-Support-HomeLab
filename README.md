@@ -1,6 +1,6 @@
 # IT-Support-HomeLab
 
-I built this IT support home lab in Oracle VirtualBox to practice deploying Windows Server and administering an Active Directory domain. Each walkthrough documents the setup and shows what I verified.
+I built this IT support home lab in Oracle VirtualBox to practise deploying Windows Server and administering an Active Directory domain. I added Jira Service Management to practise incident handling and IT service delivery for simulated employees, using PowerShell and Windows Security logs to troubleshoot account access. Each walkthrough documents the setup and shows what I verified.
 
 ## Lab walkthroughs
 
@@ -36,9 +36,17 @@ I created the Northstar and Tech SMB shares on `DC-01` and mapped Tech as `Z:` o
 
 I configured a shared wallpaper and desktop menu restrictions in the lab's Default Domain Policy. On Windows 11, I observed the new wallpaper and checked which options remained in the Ctrl+Alt+Del screen and the Start quick-link power menu. [Verification report](P8_Group%20Policy%20and%20Windows%20Desktop%20Management/Verification-Report.md)
 
+### [Part 9 — Jira Service Management and Active Directory Support](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/README.md)
+
+I built a company-managed Jira service desk for Northstar Technologies, configured portal intake and JQL queues, and handled four simulated cases through closure. I used PowerShell, Security events and workstation checks to verify account recovery where captured. [Configuration](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Service-Desk-Configuration.md) · [Verification](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Verification-Report.md) · [Performance report](P9_Jira%20Service%20Management%20and%20Active%20Directory%20Support/Performance-Report.md)
+
+[NISD-1 — Service desk validation](Support-Tickets/NISD-1-Service-Desk-Validation.md) · [NISD-2 — Account lockout](Support-Tickets/NISD-2-Active-Directory-Account-Lockout.md) · [NISD-3 — Password reset](Support-Tickets/NISD-3-Domain-Password-Reset.md) · [NISD-4 — Disabled account](Support-Tickets/NISD-4-Disabled-Employee-Account.md)
+
 ## Knowledge base
 
 - [Deploying Active Directory](Knowledge-Base/KB-001-Deploying-Active-Directory.md) covers installing the role, promoting the first domain controller, and verifying the deployment.
 - [Joining Windows 11 to an Active Directory domain](Knowledge-Base/KB-002-Joining-Windows-11-to-Domain.md) covers client setup, domain membership, and sign-in verification.
 - [Connecting to a lab server with Remote Desktop](Knowledge-Base/KB-003-Connecting-to-a-Lab-Server-with-Remote-Desktop.md) covers server settings, account access, and connection validation.
 - [Diagnosing a missing Group Policy wallpaper](Knowledge-Base/KB-012-Troubleshooting-Group-Policy-Wallpaper.md) covers policy scope, the image path and permissions, and verification after sign-in.
+- [Troubleshooting missing Jira resolution options](Knowledge-Base/KB-013-Troubleshooting-Jira-Resolution-Options.md) and [configuring Jira queues with JQL](Knowledge-Base/KB-016-Configuring-Jira-Queues-with-JQL.md) cover two service desk administration tasks from Part 9.
+- [Unlocking AD accounts](Knowledge-Base/KB-007-Unlocking-AD-Accounts.md), [authorised password resets](Knowledge-Base/KB-014-Authorised-AD-Password-Reset.md) and [restoring disabled AD accounts](Knowledge-Base/KB-015-Restoring-Disabled-AD-Accounts.md) explain how to diagnose and verify domain account recovery.
